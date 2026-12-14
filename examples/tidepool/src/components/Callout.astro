@@ -1,0 +1,32 @@
+---
+/**
+ * A field-note aside — this publication's one custom component.
+ *
+ * It proves the registry contract from a second consumer's side: a component the
+ * engine has never heard of, with its own name, element, and fallbacks. It is a
+ * **leaf** component: its content arrives as the `note` prop, not as slot
+ * children. That is deliberate, and it is the engine's contract, not a quirk —
+ * `plainMarkdown` replaces a registered component's whole region with its text
+ * fallback ("a component's children are its own to describe"), so any prose left
+ * in a slot would vanish from `llms-full.txt` while surviving in HTML and the
+ * feed. Carrying the note as a prop lets the fallback reproduce it in full, so
+ * every surface keeps the same words. The first consumer's Diagram and Figure
+ * are leaf components for the same reason.
+ *
+ * It carries the engine's `data-component` marker so the feed and text surfaces
+ * can find its region, and renders to static HTML (feed fallback `null`). Its
+ * element is `<aside>`, which the base feed allow-list omits, so the RSS route
+ * widens the allow-list for it through the engine-validated FeedSanitiserExtension.
+ */
+interface Props {
+  title?: string;
+  note: string;
+}
+
+const { title, note } = Astro.props;
+---
+
+<aside class="callout" data-component="Callout">
+  {title && <p class="callout-title">{title}</p>}
+  <p class="callout-note">{note}</p>
+</aside>

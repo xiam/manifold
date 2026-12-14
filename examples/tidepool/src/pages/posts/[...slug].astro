@@ -1,0 +1,38 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { getCollection, render } from 'astro:content';
+import { normalizePost } from '@maquinista-dev/manifold/content';
+import NoteLayout from '../../layouts/NoteLayout.astro';
+import { register } from '../../lib/register';
+
+type Post = CollectionEntry<'posts'>;
+
+// The one HTML surface that holds both models: Astro's entry, because only it
+// can drive `render()`, and the normalized post, for the layout. Everything
+// below the layout sees the flat post and never learns a collection exists.
+// The register (src/lib/register.ts) drops drafts and supplies each note's
+// number and its earlier and later neighbours, the same numbers the index shows.
+export async function getStaticPaths() {
+  return register(await getCollection('posts')).map(({ entry, number, earlier, later }) => ({
+    params: { slug: entry.id },
+    props: { post: entry, number, earlier, later },
+  }));
+}
+
+const { post, number, earlier, later } = Astro.props as {
+  post: Post;
+  number: string;
+  earlier?: Post;
+  later?: Post;
+};
+const { Content } = await render(post);
+---
+
+<NoteLayout
+  post={normalizePost(post)}
+  number={number}
+  earlier={earlier && normalizePost(earlier)}
+  later={later && normalizePost(later)}
+>
+  <Content />
+</NoteLayout>

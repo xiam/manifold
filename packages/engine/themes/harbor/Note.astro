@@ -1,0 +1,11 @@
+---
+import type { NoteProps } from '@maquinista-dev/manifold/themes';
+
+type Props = NoteProps;
+const { title, note } = Astro.props;
+---
+
+<aside class="hb-note" data-component="Note">
+  {title && <strong>{title}</strong>}
+  <p>{note}</p>
+</aside>

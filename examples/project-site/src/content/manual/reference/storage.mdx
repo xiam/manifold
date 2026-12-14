@@ -1,0 +1,68 @@
+---
+title: Estimating storage
+description: How much space a job's snapshots need, before you choose keep.
+related:
+  - /manual/getting-started/configuring/#retention
+---
+
+import usageChart from './images/usage-chart.png';
+import snapshotLayout from '../getting-started/images/snapshot-layout.svg';
+
+Every snapshot is a full copy of the job's `source`. A job that keeps $k$
+snapshots of a source of size $s$ therefore needs about $k \times s$ at its
+destination:
+
+$$
+S = k \times s
+$$
+
+The job runner writes every snapshot to the destination, beside the lock file:
+
+<Diagram src="/diagrams/architecture.svg" alt="Kestrel's parts: the scheduler reads kestrel.toml and starts the job runner, which reads the source directory and writes snapshots to the destination, where kestrel.lock lives" caption="Where a snapshot comes from and goes to" description="The scheduler reads kestrel.toml and starts the job runner. The job runner reads the source directory and writes each snapshot to the destination. The destination also holds the kestrel.lock file." />
+
+## A worked example
+
+A 2 GB source with `keep = 7` needs about $7 \times 2 = 14$ GB. Kestrel never
+deletes the newest snapshot, so $S$ never drops below $s$, whatever `keep` says.
+
+<Figure src={usageChart} alt="Bar chart: the space needed grows by 2 GB for each snapshot kept, from 2 GB at keep = 1 to 14 GB at keep = 7" caption="Space needed for a 2 GB source, by keep" />
+
+The count reaches `keep` after `keep` runs and stays there:
+
+<Diagram src="/diagrams/snapshot-usage.svg" alt="Line chart: with keep = 7 the number of snapshots kept grows by one a day from 1 to 7, then stays at 7" caption="Snapshots kept with keep = 7, day by day" description="With one run a day, the destination holds 1 snapshot on day 0 and one more each day until it holds 7 on day 6. From then on every run adds one snapshot and deletes the oldest, so the count stays at 7." />
+
+Every snapshot is a directory of its own at the destination, so the space is
+spent one directory at a time:
+
+<Figure src={snapshotLayout} alt="A destination directory that holds one directory per snapshot, oldest first, and a kestrel.lock file" caption="One directory per snapshot, beside the lock file" />
+
+## Compressed destinations
+
+A destination that compresses at ratio $r$ stores each snapshot in
+$\frac{s}{r}$, so job $i$ needs $S_{i} = \frac{k_{i} \, s_{i}}{r}$ and a
+destination shared by $n$ jobs needs the sum:
+
+$$
+S_{\text{total}} = \sum_{i=1}^{n} \frac{k_{i} \, s_{i}}{r}
+$$
+
+Two jobs, one keeping 7 snapshots of 2 GB and one keeping 3 of 10 GB, are the
+rows of one matrix:
+
+$$
+\begin{pmatrix} k_{1} & s_{1} \\ k_{2} & s_{2} \end{pmatrix}
+=
+\begin{pmatrix} 7 & 2 \\ 3 & 10 \end{pmatrix}
+$$
+
+## Prices are not formulas
+
+A 2 TB disk costs about $60 at the time of writing.
+
+Two disks cost \$60 and \$120, and the dollar signs stay text.
+
+The `$KESTREL_HOME` variable names the directory that holds `kestrel.toml`:
+
+```sh
+echo "$KESTREL_HOME" && du -sh "$KESTREL_HOME/snapshots"
+```

@@ -1,0 +1,26 @@
+---
+/**
+ * The colophon and the licence.
+ *
+ * On every page, because the engine's `pageStatesLicence` check asserts every
+ * rendered page names the content licence and links its deed with
+ * `rel="license"`. The name and deed come from `SITE.contentLicense`, so this
+ * publication states its own terms (CC BY-SA 4.0) and a second consumer with a
+ * different licence would state that one from the same markup.
+ */
+import { SITE } from '../consts';
+
+const { contentLicense, codeLicense, author } = SITE;
+---
+
+<footer class="tide-footer">
+  <h2 class="tide-colophon-label">Colophon</h2>
+  <p class="tide-colophon">Kept by {author}, on the evenings after a low tide.</p>
+  <p class="tide-licence">
+    The words here are offered under <a rel="license" href={contentLicense.url}>{contentLicense.name}</a>:
+  </p>
+  <ul class="tide-terms">
+    {contentLicense.summary.map((line) => <li>{line}</li>)}
+  </ul>
+  <p class="tide-code">The code that builds this journal is {codeLicense}.</p>
+</footer>

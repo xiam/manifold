@@ -1,0 +1,31 @@
+Third-party notices for @maquinista-dev/manifold
+================================================
+
+The @maquinista-dev/manifold package itself is licensed under the MIT License
+(see LICENSE).
+
+Optional packaged documentation themes under themes/ bundle self-hosted Latin
+woff2 web fonts licensed under the SIL Open Font License 1.1 (OFL-1.1). Each
+font directory ships the upstream license text and provenance record alongside
+the font files:
+
+- Ledger theme (themes/ledger/fonts/):
+  - Source Serif 4 (version 4.005, Adobe; Reserved Font Name: "Source")
+    Unmodified upstream files.
+    License: themes/ledger/fonts/OFL-SourceSerif4.md
+    Provenance: themes/ledger/fonts/PROVENANCE.md
+  - IBM Plex Mono (version 2.005, IBM; Reserved Font Name: "Plex")
+    Unmodified upstream Latin1 split files.
+    License: themes/ledger/fonts/OFL-IBMPlexMono.txt
+    Provenance: themes/ledger/fonts/PROVENANCE.md
+
+- Harbor theme (themes/harbor/fonts/):
+  - Inter (version 4.1, The Inter Project Authors; no Reserved Font Name)
+    Static Latin-1 subset generated from upstream static web fonts.
+    License: themes/harbor/fonts/OFL-Inter.txt
+    Provenance: themes/harbor/fonts/PROVENANCE.md
+  - JetBrains Mono (version 2.304, The JetBrains Mono Project Authors; no
+    Reserved Font Name)
+    Static Latin-1 subset generated from upstream static web fonts.
+    License: themes/harbor/fonts/OFL-JetBrainsMono.txt
+    Provenance: themes/harbor/fonts/PROVENANCE.md

@@ -1,0 +1,25 @@
+---
+/**
+ * One row of the index register. Takes the engine's flat `PublishedPost` and
+ * reads only the fields it shows — never Astro's entry, never `.data` — plus the
+ * register number the route computed (src/lib/register.ts).
+ */
+import type { PublishedPost } from '@maquinista-dev/manifold/content';
+import { sitePath } from '../consts';
+import FormattedDate from './FormattedDate.astro';
+
+interface Props {
+  post: PublishedPost;
+  number: string;
+}
+
+const { post, number } = Astro.props;
+const { id, title, description, pubDate } = post;
+---
+
+<article class="note-card">
+  <h2 class="note-card-title"><a href={sitePath(`/posts/${id}/`)}>{title}</a></h2>
+  <p class="note-card-number"><span class="register-number">{number}</span></p>
+  <p class="note-card-date"><FormattedDate date={pubDate} /></p>
+  <p class="note-card-description">{description}</p>
+</article>

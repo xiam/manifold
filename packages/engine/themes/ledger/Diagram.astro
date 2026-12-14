@@ -1,0 +1,39 @@
+---
+/*
+ * A static diagram: the committed SVG as an <img>, never inlined
+ * (@maquinista-dev/manifold/themes, DiagramProps). Each rendered instance on a
+ * page receives a unique `aria-describedby` target ID even when multiple
+ * diagrams share a basename or reuse the same image.
+ */
+import { diagramDescriptionId, themeSiteHref, type DiagramProps } from '@maquinista-dev/manifold/themes';
+
+const REGISTRY_KEY = Symbol.for('@maquinista-dev/manifold/themes/diagram-ids');
+const registry = globalThis as Record<symbol, WeakMap<object, Set<string>> | undefined>;
+const pageDiagramIds = (registry[REGISTRY_KEY] ??= new WeakMap<object, Set<string>>());
+
+function allocateId(scope: object, baseId: string): string {
+  let used = pageDiagramIds.get(scope);
+  if (!used) {
+    used = new Set<string>();
+    pageDiagramIds.set(scope, used);
+  }
+  let candidate = baseId;
+  let suffix = 2;
+  while (used.has(candidate)) {
+    candidate = `${baseId}-${suffix}`;
+    suffix += 1;
+  }
+  used.add(candidate);
+  return candidate;
+}
+
+type Props = DiagramProps;
+const { src, alt, caption, description, base = import.meta.env.BASE_URL } = Astro.props;
+const describedBy = allocateId(Astro.locals, `manifold:${diagramDescriptionId(src)}`);
+---
+
+<figure class="lg-diagram" data-component="Diagram">
+  <div class="lg-diagram-frame"><img src={themeSiteHref(base, src, Astro.site?.origin)} alt={alt} aria-describedby={describedBy} /></div>
+  <figcaption><span>{caption}</span></figcaption>
+  <div id={describedBy} class="lg-diagram-description">{description}</div>
+</figure>

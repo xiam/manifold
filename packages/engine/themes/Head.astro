@@ -1,0 +1,28 @@
+---
+/**
+ * Every page's `<head>` metadata: canonical URL, Open Graph, twitter:card, and
+ * serialized JSON-LD. Themes choose where this sits and never what it says.
+ */
+import { serializeJsonLd } from '@maquinista-dev/manifold/metadata';
+import type { PageHead } from '@maquinista-dev/manifold/themes';
+
+interface Props {
+  head: PageHead;
+}
+
+const { head } = Astro.props;
+const { discovery } = head;
+---
+
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>{head.documentTitle}</title>
+<meta name="description" content={head.description} />
+<link rel="canonical" href={discovery.canonical.href} />
+<meta property="og:title" content={discovery.openGraph.title} />
+<meta property="og:type" content={discovery.openGraph.type} />
+<meta property="og:site_name" content={discovery.openGraph.siteName} />
+<meta property="og:description" content={discovery.openGraph.description} />
+<meta property="og:url" content={discovery.openGraph.url.href} />
+<meta name="twitter:card" content={discovery.twitterCard} />
+{discovery.jsonLd !== undefined && <script type="application/ld+json" set:html={serializeJsonLd(discovery.jsonLd)} />}

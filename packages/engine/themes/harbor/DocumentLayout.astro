@@ -1,0 +1,87 @@
+---
+import Head from '../Head.astro';
+import NavTree from './NavTree.astro';
+import TocList from './TocList.astro';
+import { CODE_COPY_SCRIPT, themeSiteHref, type DocumentLayoutProps } from '@maquinista-dev/manifold/themes';
+import './theme.css';
+
+type Props = DocumentLayoutProps;
+const { page } = Astro.props;
+const href = (target: string) => themeSiteHref(page.site.base, target, page.site.site);
+---
+
+<!doctype html>
+<html lang={page.site.lang}>
+  <head><Head head={page.head} /></head>
+  <body>
+    <div class="hb-shell">
+      <nav class="hb-side" aria-label="Documentation">
+        <p class="hb-brand"><a href={href('/')}>{page.site.title}</a></p>
+        <details class="hb-nav-disclosure">
+          <summary class="hb-nav-toggle">Menu</summary>
+          <NavTree items={page.navigation} current={page.path} base={page.site.base} origin={page.site.site} />
+        </details>
+      </nav>
+      <main class="hb-main">
+        <header class="hb-head">
+          <p class="hb-crumbs">
+            {page.breadcrumbs.map((crumb, i) => (
+              <span>{i > 0 && ' / '}{crumb.kind === 'document' ? <a href={href(crumb.href)}>{crumb.label}</a> : crumb.label}</span>
+            ))}
+          </p>
+          <h1>{page.title}</h1>
+          <p class="hb-lede">{page.description}</p>
+        </header>
+        {page.toc.length > 0 && (
+          <nav class="hb-toc" aria-label="On this page">
+            <p class="hb-label">On this page</p>
+            <TocList entries={page.toc} />
+          </nav>
+        )}
+        <div class="hb-body">
+          <article data-authored-content>
+            <slot />
+          </article>
+          {page.resources.length > 0 && (
+            <section class="hb-links">
+              <h2>Resources</h2>
+              <ul>
+                {page.resources.map((r) => (
+                  <li><a href={href(r.href)}>{r.label}</a> <small>{r.mediaType}</small></li>
+                ))}
+              </ul>
+            </section>
+          )}
+          {page.related.length > 0 && (
+            <section class="hb-links">
+              <h2>Related</h2>
+              <ul>{page.related.map((link) => <li><a href={href(link.href)}>{link.label}</a></li>)}</ul>
+            </section>
+          )}
+          {(page.previous || page.next) && (
+            <nav class="hb-pager" aria-label="Previous and next">
+              {page.previous && (
+                <a href={href(page.previous.href)}>
+                  <span class="hb-label">Previous</span>
+                  <span class="hb-pager-title">{page.previous.label}</span>
+                </a>
+              )}
+              {page.next && (
+                <a class="hb-pager-next" href={href(page.next.href)}>
+                  <span class="hb-label">Next</span>
+                  <span class="hb-pager-title">{page.next.label}</span>
+                </a>
+              )}
+            </nav>
+          )}
+          <footer class="hb-foot">
+            {page.collectionTitle}{page.updated && ` · updated ${page.updated}`}
+            {page.sourceHref && <>{' · '}<a href={href(page.sourceHref)}>Source</a></>}
+            {' · '}<a rel="license" href={href(page.site.contentLicense.url)}>{page.site.contentLicense.name}</a>
+          </footer>
+        </div>
+      </main>
+    </div>
+    <script is:inline data-manifold-copy set:html={CODE_COPY_SCRIPT} />
+  </body>
+</html>

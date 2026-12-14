@@ -1,0 +1,7 @@
+# Present only when the fixture is built in place (README, "Run it").
+node_modules/
+dist/
+.astro/
+# A real site commits its lockfile. This fixture cannot: its manifold
+# dependency is a fresh tarball on every run, so the lock would never match.
+pnpm-lock.yaml

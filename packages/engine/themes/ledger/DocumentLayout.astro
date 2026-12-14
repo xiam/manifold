@@ -1,0 +1,73 @@
+---
+import Head from '../Head.astro';
+import Index from './Index.astro';
+import Contents from './Contents.astro';
+import { CODE_COPY_SCRIPT, themeSiteHref, type DocumentLayoutProps } from '@maquinista-dev/manifold/themes';
+import './theme.css';
+
+type Props = DocumentLayoutProps;
+const { page } = Astro.props;
+const href = (target: string) => themeSiteHref(page.site.base, target, page.site.site);
+---
+
+<!doctype html>
+<html lang={page.site.lang}>
+  <head><Head head={page.head} /></head>
+  <body>
+    <div class="lg-page">
+      <p class="lg-trail">
+        <span>
+          <a href={href('/')}>{page.site.title}</a>
+          {page.breadcrumbs.map((crumb) => (
+            <> › {crumb.kind === 'document' ? <a href={href(crumb.href)}>{crumb.label}</a> : crumb.label}</>
+          ))}
+        </span>
+        <a class="lg-trail-index" href="#lg-index">Index</a>
+      </p>
+      <h1>{page.title}</h1>
+      <p class="lg-lede">{page.description}</p>
+      {page.toc.length > 0 && (
+        <nav class="lg-toc" aria-label="Contents">
+          <p class="lg-label">Contents</p>
+          <Contents entries={page.toc} />
+        </nav>
+      )}
+      <article data-authored-content>
+        <slot />
+      </article>
+      {(page.resources.length > 0 || page.related.length > 0) && (
+        <p class="lg-see-also">
+          <span class="lg-label">See also</span>
+          {[...page.resources, ...page.related].map((link, i) => (
+            <>{i > 0 && '; '}<a href={href(link.href)}>{link.label}</a></>
+          ))}.
+        </p>
+      )}
+      {(page.previous || page.next) && (
+        <nav class="lg-pager" aria-label="Previous and next">
+          {page.previous && (
+            <a class="lg-pager-previous" href={href(page.previous.href)} rel="prev">
+              <span class="lg-label">Previous</span>
+              <span class="lg-pager-title">{page.previous.label}</span>
+            </a>
+          )}
+          {page.next && (
+            <a class="lg-pager-next" href={href(page.next.href)} rel="next">
+              <span class="lg-label">Next</span>
+              <span class="lg-pager-title">{page.next.label}</span>
+            </a>
+          )}
+        </nav>
+      )}
+      <nav id="lg-index" class="lg-index" aria-label="All pages">
+        <Index items={page.navigation} current={page.path} base={page.site.base} origin={page.site.site} />
+      </nav>
+      <footer class="lg-foot">
+        {page.collectionTitle}{page.updated && `, updated ${page.updated}`}.{' '}
+        {page.sourceHref && <><a href={href(page.sourceHref)}>Source</a>.{' '}</>}
+        <a rel="license" href={href(page.site.contentLicense.url)}>{page.site.contentLicense.name}</a>.
+      </footer>
+    </div>
+    <script is:inline data-manifold-copy set:html={CODE_COPY_SCRIPT} />
+  </body>
+</html>

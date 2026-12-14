@@ -1,0 +1,15 @@
+{
+  "//": "Type-checks the API-reference examples against the BUILT package, through the exports map, exactly as a consumer imports it. docs/reference/*.md embeds these files' code verbatim and test/reference-examples.test.mjs refuses drift between the two. Never emitted, never packed.",
+  "compilerOptions": {
+    "target": "ES2022",
+    "module": "ESNext",
+    "moduleResolution": "bundler",
+    "lib": ["ES2022"],
+    "strict": true,
+    "noEmit": true,
+    "verbatimModuleSyntax": true,
+    "isolatedModules": true,
+    "skipLibCheck": true
+  },
+  "include": ["*.ts"]
+}

@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="660" height="150" viewBox="0 0 660 150" role="img" aria-labelledby="retention-title retention-desc">
+  <title id="retention-title">Retention with keep = 7</title>
+  <desc id="retention-desc">Nine snapshots in time order, oldest on the left. With keep = 7 the two oldest are deleted and the seven newest, including the newest, are kept.</desc>
+  <g font-family="Arial, Helvetica, sans-serif">
+  <text x="20" y="24" font-size="13" fill="#4b5563">oldest</text>
+  <text x="636" y="24" font-size="13" fill="#4b5563" text-anchor="end">newest</text>
+  <rect x="20" y="40" width="56" height="40" rx="4" fill="#e5e5e5" stroke="#9ca3af" stroke-width="1.5" stroke-dasharray="4 3"/>
+  <text x="48" y="65" text-anchor="middle" font-size="14" fill="#9ca3af">1</text>
+  <rect x="90" y="40" width="56" height="40" rx="4" fill="#e5e5e5" stroke="#9ca3af" stroke-width="1.5" stroke-dasharray="4 3"/>
+  <text x="118" y="65" text-anchor="middle" font-size="14" fill="#9ca3af">2</text>
+  <rect x="160" y="40" width="56" height="40" rx="4" fill="#ffffff" stroke="#1f2937" stroke-width="1.5"/>
+  <text x="188" y="65" text-anchor="middle" font-size="14" fill="#1f2937">3</text>
+  <rect x="230" y="40" width="56" height="40" rx="4" fill="#ffffff" stroke="#1f2937" stroke-width="1.5"/>
+  <text x="258" y="65" text-anchor="middle" font-size="14" fill="#1f2937">4</text>
+  <rect x="300" y="40" width="56" height="40" rx="4" fill="#ffffff" stroke="#1f2937" stroke-width="1.5"/>
+  <text x="328" y="65" text-anchor="middle" font-size="14" fill="#1f2937">5</text>
+  <rect x="370" y="40" width="56" height="40" rx="4" fill="#ffffff" stroke="#1f2937" stroke-width="1.5"/>
+  <text x="398" y="65" text-anchor="middle" font-size="14" fill="#1f2937">6</text>
+  <rect x="440" y="40" width="56" height="40" rx="4" fill="#ffffff" stroke="#1f2937" stroke-width="1.5"/>
+  <text x="468" y="65" text-anchor="middle" font-size="14" fill="#1f2937">7</text>
+  <rect x="510" y="40" width="56" height="40" rx="4" fill="#ffffff" stroke="#1f2937" stroke-width="1.5"/>
+  <text x="538" y="65" text-anchor="middle" font-size="14" fill="#1f2937">8</text>
+  <rect x="580" y="40" width="56" height="40" rx="4" fill="#ffffff" stroke="#1f2937" stroke-width="1.5"/>
+  <text x="608" y="65" text-anchor="middle" font-size="14" fill="#1f2937">9</text>
+  <line x1="160" y1="100" x2="636" y2="100" stroke="#1f2937" stroke-width="1.5"/>
+  <line x1="160" y1="94" x2="160" y2="106" stroke="#1f2937" stroke-width="1.5"/>
+  <line x1="636" y1="94" x2="636" y2="106" stroke="#1f2937" stroke-width="1.5"/>
+  <text x="398" y="125" font-size="14" fill="#1f2937" text-anchor="middle">kept: the seven newest</text>
+  <text x="83" y="125" font-size="14" fill="#6b7280" text-anchor="middle">deleted</text>
+  </g>
+</svg>

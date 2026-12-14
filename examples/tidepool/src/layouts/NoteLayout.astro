@@ -1,0 +1,95 @@
+---
+/**
+ * A single note. Takes the engine's flat `PublishedPost`, never Astro's entry:
+ * the composition root holds the entry (for `render()`) and hands this layout
+ * the normalized post, which is what keeps this template replaceable. The
+ * `BlogPosting` JSON-LD is requested here and built by the engine from the
+ * frontmatter, not the rendered page.
+ *
+ * The route also hands over the note's register number and its earlier and
+ * later neighbours (src/lib/register.ts). They are chrome around the note — the
+ * meta line and the pager — never part of its body.
+ */
+import type { PublishedPost } from '@maquinista-dev/manifold/content';
+import type { StructuredDataRequest } from '@maquinista-dev/manifold/metadata';
+import { sitePath } from '../consts';
+import { sourceHref } from '../lib/post-source';
+import BaseLayout from './BaseLayout.astro';
+import FormattedDate from '../components/FormattedDate.astro';
+
+interface Props {
+  post: PublishedPost;
+  number: string;
+  earlier?: PublishedPost;
+  later?: PublishedPost;
+}
+
+const { post, number, earlier, later } = Astro.props;
+const { title, description, pubDate, updatedDate, tags, sourceFormat } = post;
+
+const structuredData: StructuredDataRequest = {
+  kind: 'post',
+  post: { title, description, pubDate, updatedDate, tags },
+};
+---
+
+<BaseLayout title={title} description={description} structuredData={structuredData}>
+  <article class="note">
+    {/*
+      The title comes first in the source, so a reader with no stylesheet (and a
+      screen reader) meets the note's name before its number, dates and tags. The
+      sheet lifts the meta line above the title visually; nothing in it is
+      focusable, so the two orders cannot disagree about where keyboard focus goes.
+    */}
+    <header class="note-header">
+      <h1 class="note-title">{title}</h1>
+      <div class="note-meta">
+        <p class="note-number">Note <span class="register-number">{number}</span></p>
+        <p class="note-dates">
+          <FormattedDate date={pubDate} />
+          {updatedDate && <span class="note-updated"> · updated <FormattedDate date={updatedDate} /></span>}
+        </p>
+        {
+          tags.length > 0 && (
+            <ul class="note-tags" aria-label="Tags">
+              {tags.map((tag) => (
+                <li>{tag}</li>
+              ))}
+            </ul>
+          )
+        }
+      </div>
+      <p class="note-lede">{description}</p>
+    </header>
+
+    <div class="note-body">
+      <slot />
+    </div>
+
+    <footer class="note-source">
+      <a href={sitePath(sourceHref(post))}>Read the source of this note ({sourceFormat})</a>
+    </footer>
+  </article>
+  {
+    (earlier || later) && (
+      <nav class="note-pager" aria-label="Earlier and later notes">
+        {earlier && (
+          <p class="note-pager-earlier">
+            <span class="note-pager-label">Earlier</span>
+            <a href={sitePath(`/posts/${earlier.id}/`)} rel="prev">
+              {earlier.title}
+            </a>
+          </p>
+        )}
+        {later && (
+          <p class="note-pager-later">
+            <span class="note-pager-label">Later</span>
+            <a href={sitePath(`/posts/${later.id}/`)} rel="next">
+              {later.title}
+            </a>
+          </p>
+        )}
+      </nav>
+    )
+  }
+</BaseLayout>

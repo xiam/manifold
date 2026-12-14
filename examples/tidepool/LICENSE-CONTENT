@@ -1,0 +1,29 @@
+Creative Commons Attribution-ShareAlike 4.0 International (CC BY-SA 4.0)
+
+Copyright (c) 2026 R. Marsh
+
+The writing published by Tidepool Field Notes is licensed under the Creative
+Commons Attribution-ShareAlike 4.0 International License. That means:
+
+  * The notes under `examples/tidepool/src/content/`.
+
+  * The prose of the project's own pages under `examples/tidepool/src/pages/` —
+    the About page's text, the index's introduction, and any other sentences a
+    page renders. Every page carries `rel="license"` for its own main content,
+    so the grant reaches wherever that content is written, not only the notes.
+
+  * The same text wherever this project serves it: the rendered pages, the feed
+    at /rss.xml, the raw Markdown at /posts/<slug>.md and .mdx, /llms.txt, and
+    /llms-full.txt.
+
+The full deed is at https://creativecommons.org/licenses/by-sa/4.0/ — copy and
+redistribute in any medium, adapt for any purpose including commercially, keep
+the attribution to R. Marsh, indicate any changes you made, and license your
+adaptations under these same terms.
+
+The software that renders the writing is not covered here — the components,
+layouts, styles, and the code inside the page files. That code is Apache-2.0;
+see LICENSE. This file is the second-consumer example's own content grant,
+separate from the repository's root LICENSE-CONTENT (which grants CC BY 4.0 for
+a CC BY 4.0 publication). A reusable engine publishes under whatever licence its consumer
+grants, which is exactly what this different grant exists to demonstrate (#38).

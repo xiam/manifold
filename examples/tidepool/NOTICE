@@ -1,0 +1,17 @@
+Tidepool Field Notes
+Copyright 2026 R. Marsh
+
+The software in this project (its Astro components, layouts, styles, route glue,
+and configuration) is licensed under the Apache License, Version 2.0. A copy of
+the licence is in LICENSE, and the canonical text is at
+http://www.apache.org/licenses/LICENSE-2.0.
+
+The writing — the notes and page prose — is not covered by that grant; it is
+licensed under CC BY-SA 4.0. See LICENSE-CONTENT.
+
+The fonts in src/fonts/ are third-party works under the SIL Open Font License
+1.1; their licence texts and provenance are in that directory (src/fonts/README.md).
+
+This is the second-consumer example for the reusable publishing engine (#38); it
+grants different terms from a CC BY 4.0 publication on purpose, to prove the
+engine publishes under whatever licence its consumer supplies.

@@ -1,0 +1,21 @@
+---
+/*
+ * The page's contents, numbered by CSS counters in theme.css (1, 1.1, …), so
+ * the numbers are presentation and never part of any compared text.
+ */
+import type { TocEntry } from '@maquinista-dev/manifold/content';
+
+interface Props {
+  entries: readonly TocEntry[];
+}
+const { entries } = Astro.props;
+---
+
+<ol class="lg-contents">
+  {entries.map((entry) => (
+    <li>
+      <a href={`#${entry.id}`}>{entry.text}</a>
+      {entry.children.length > 0 && <Astro.self entries={entry.children} />}
+    </li>
+  ))}
+</ol>
