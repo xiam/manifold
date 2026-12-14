@@ -1,0 +1,16 @@
+{
+  "blocked_paths": [
+    ".ai_review",
+    ".ai_review/**",
+    ".gitattributes",
+    "docs/internal",
+    "docs/internal/**",
+    "scripts/check-socket-lock.py",
+    "scripts/test/ci-config.test.mjs"
+  ],
+  "published_branches": [
+    "main"
+  ],
+  "schema_version": 2,
+  "source_hash": "sha256:70901c716d2ead78ceda0580d7787e375412be762f70f0cd4355e75b3071334f"
+}
