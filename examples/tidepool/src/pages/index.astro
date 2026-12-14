@@ -1,0 +1,38 @@
+---
+import { getCollection } from 'astro:content';
+import { normalizePost } from '@maquinista-dev/manifold/content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import NoteCard from '../components/NoteCard.astro';
+import { register } from '../lib/register';
+
+// Composition-root filtering: this route loads the collection and hands it to
+// the register (src/lib/register.ts), which drops drafts, numbers the published
+// notes oldest = 01, and orders them. The index lists that order reversed, newest
+// first, so the numbers descend down the page and can never disagree with the
+// list order on a `pubDate` tie. Each entry is flattened through the engine's
+// `normalizePost`. The index requests no JSON-LD, so BaseLayout's default
+// (`kind: 'none'`) stands.
+const notes = register(await getCollection('posts'))
+  .reverse()
+  .map(({ entry, number }) => ({ post: normalizePost(entry), number }));
+---
+
+<BaseLayout>
+  <section class="intro">
+    <p class="intro-kicker">The logbook</p>
+    <p class="intro-text">
+      Field notes from the rocky intertidal — a running record of what a falling
+      tide uncovers and a rising one takes back. Nothing here is a guide; it is a
+      logbook, kept honestly and posted the same evening.
+    </p>
+  </section>
+  <ul class="register" role="list">
+    {
+      notes.map(({ post, number }) => (
+        <li>
+          <NoteCard post={post} number={number} />
+        </li>
+      ))
+    }
+  </ul>
+</BaseLayout>

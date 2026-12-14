@@ -1,0 +1,24 @@
+---
+import { SITE } from '../consts';
+
+interface Props {
+  date: Date;
+}
+
+const { date } = Astro.props;
+
+// The frontmatter date is a calendar day, coerced to UTC midnight. Both halves
+// must read it in UTC, or the visible day drifts by the build machine's timezone
+// (a UTC-6 runner renders `2026-04-02` as "April 1") and disagrees with the
+// machine value and the feed/llms dates. `datetime` carries the machine-readable
+// day; the text is for people, in the site's language.
+const machine = date.toISOString().slice(0, 10);
+const human = date.toLocaleDateString(SITE.lang, {
+  year: 'numeric',
+  month: 'long',
+  day: 'numeric',
+  timeZone: 'UTC',
+});
+---
+
+<time datetime={machine}>{human}</time>

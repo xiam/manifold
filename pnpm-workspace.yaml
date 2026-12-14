@@ -1,0 +1,13 @@
+packages:
+  - packages/engine
+  - examples/tidepool
+
+strictPeerDependencies: true
+autoInstallPeers: false
+resolvePeersFromWorkspaceRoot: false
+engineStrict: true
+enablePrePostScripts: true
+nodeLinker: isolated
+hoist: false
+strictDepBuilds: true
+allowBuilds: {}

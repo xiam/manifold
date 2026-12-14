@@ -1,0 +1,27 @@
+---
+import type { NavigationItem } from '@maquinista-dev/manifold/content';
+import { themeSiteHref } from '@maquinista-dev/manifold/themes';
+
+interface Props {
+  items: readonly NavigationItem[];
+  current: string;
+  base?: string;
+  origin?: string;
+}
+const { items, current, base, origin } = Astro.props;
+---
+
+<ul>
+  {items.map((item) =>
+    item.kind === 'group' ? (
+      <li class="hb-group">
+        <span class="hb-group-label">{item.label}</span>
+        <Astro.self items={item.children} current={current} base={base} origin={origin} />
+      </li>
+    ) : (
+      <li>
+        <a href={themeSiteHref(base, item.href, origin)} aria-current={item.href === current ? 'page' : undefined}>{item.label}</a>
+      </li>
+    ),
+  )}
+</ul>

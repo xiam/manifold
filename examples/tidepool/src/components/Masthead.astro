@@ -1,0 +1,34 @@
+---
+/**
+ * The masthead: the title and the sections, on one baseline.
+ *
+ * It carries no strapline. `SITE.description` is every page's
+ * `<meta name="description">` already, and the index opens with its own
+ * introduction, so printing the description here said one thing twice.
+ *
+ * The section the reader is on is marked `aria-current="page"`, compared through
+ * `sitePath` so it still matches under a `TIDEPOOL_BASE` prefix. A note page is
+ * in no section, so it marks nothing.
+ */
+import { SITE, sitePath } from '../consts';
+
+const here = Astro.url.pathname;
+---
+
+<header class="masthead">
+  <a class="masthead-title" href={sitePath('/')}>{SITE.title}</a>
+  {
+    SITE.navLinks.length > 0 && (
+      <nav class="masthead-nav" aria-label="Sections">
+        {SITE.navLinks.map((link) => {
+          const href = sitePath(link.href);
+          return (
+            <a href={href} aria-current={here === href ? 'page' : undefined}>
+              {link.label}
+            </a>
+          );
+        })}
+      </nav>
+    )
+  }
+</header>

@@ -1,0 +1,20 @@
+---
+import { assertEntrySiteMatches, createLandingProps } from '@maquinista-dev/manifold/astro';
+import { base, entry, site } from 'virtual:manifold/docs-context';
+
+export const prerender = true;
+
+if (!entry) throw new Error('manifoldDocs: routes.landing requires `entry`');
+assertEntrySiteMatches(entry.site, site, base);
+if (!entry.landing) throw new Error('manifoldDocs: routes.landing requires `entry.landing`');
+const Landing = entry.layout?.Landing as any;
+if (!Landing) throw new Error('manifoldDocs: routes.landing requires `entry.layout.Landing`');
+
+const props = createLandingProps({
+  landing: entry.landing,
+  site: entry.site,
+  organization: entry.organization,
+});
+---
+
+<Landing head={props.head} landing={props.landing} site={props.site} />

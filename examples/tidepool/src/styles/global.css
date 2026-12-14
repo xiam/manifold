@@ -1,0 +1,910 @@
+/*
+ * Tidepool Field Notes — presentation.
+ *
+ * The "signal" theme: a dark aquamarine ground, lit from below. It is
+ * deliberately unlike the first consumer's minimalist monospace and unlike
+ * project-site's paper pages. This is entirely project taste; the engine has no
+ * opinion about any of it. The whole sheet is inlined into every page by
+ * `build.inlineStylesheets: 'always'`; the font files it declares are separate,
+ * hashed assets.
+ *
+ * Flash lives in the chrome; the reading column stays quiet. One ground, one
+ * accent, no gradients and no glow. Hierarchy is carried by type and space.
+ *
+ * Colour roles. The signal (`--signal`) marks the current place — the current
+ * masthead section — and the accents: rules, markers, numbers, labels, focus.
+ * The cool blue (`--hover`) is used only for hover, everywhere. Neither is ever
+ * body text, where "body text" means resting running text: a link's text is ink
+ * at rest and turns the hover blue only while it is hovered, which is the hover
+ * role, not body text. Code is carved out of the rule: inline code is set in the
+ * signal, and Prism's token colours inside `pre` may use the blue without it
+ * meaning hover. Every text colour clears 4.5:1 on the ground and the surface,
+ * and the 2px signal focus ring clears 3:1 on both.
+ *
+ * Type. Space Grotesk for display (headings, note titles, register numbers,
+ * pager links), IBM Plex Sans for body, IBM Plex Mono for every small label,
+ * date, tag, caption and code. All three are self-hosted from src/fonts/ (their
+ * provenance and OFL texts are there); nothing is fetched from another origin.
+ * The old rule that no text is smaller than 1rem is retired: the mono labels are
+ * 13px uppercase with open tracking, which is the voice of this theme.
+ *
+ * The sheet is built in three layers:
+ *
+ *   1. the base, below, which every reader gets: the dark signal theme;
+ *   2. the e-ink layer at the end of this sheet, for a device that says it is
+ *      one: it collapses everything to black on white and drops the accent;
+ *   3. no sheet at all — reader mode and feed readers — which is the markup's job.
+ *
+ * Accepted trade-off: the old light sheet
+ * promised that its base alone stayed legible on an e-reader that misreports
+ * `(monochrome)` and `(update: slow)`. A dark base gives that promise up. Such a
+ * device now renders the dark theme; only a device that reports either feature
+ * gets layer 2.
+ */
+
+/* Fonts ------------------------------------------------------------------- */
+
+/* Each file is a static latin subset; see src/fonts/README.md. The unicode
+   range is IBM's published Latin-1 split, which the Space Grotesk subsets
+   were cut to as well. */
+
+@font-face {
+  font-family: 'Space Grotesk';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url('../fonts/SpaceGrotesk-Medium-Latin1.woff2') format('woff2');
+  unicode-range: U+0000, U+000D, U+0020-007E, U+00A0-00FF, U+0131, U+0152-0153, U+02C6, U+02DA, U+02DC,
+    U+2013-2014, U+2018-201A, U+201C-201E, U+2020-2022, U+2026, U+2030, U+2039-203A, U+2044, U+20AC,
+    U+2122, U+2212, U+FB01-FB02;
+}
+
+@font-face {
+  font-family: 'Space Grotesk';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url('../fonts/SpaceGrotesk-Bold-Latin1.woff2') format('woff2');
+  unicode-range: U+0000, U+000D, U+0020-007E, U+00A0-00FF, U+0131, U+0152-0153, U+02C6, U+02DA, U+02DC,
+    U+2013-2014, U+2018-201A, U+201C-201E, U+2020-2022, U+2026, U+2030, U+2039-203A, U+2044, U+20AC,
+    U+2122, U+2212, U+FB01-FB02;
+}
+
+@font-face {
+  font-family: 'IBM Plex Sans';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('../fonts/IBMPlexSans-Regular-Latin1.woff2') format('woff2');
+  unicode-range: U+0000, U+000D, U+0020-007E, U+00A0-00FF, U+0131, U+0152-0153, U+02C6, U+02DA, U+02DC,
+    U+2013-2014, U+2018-201A, U+201C-201E, U+2020-2022, U+2026, U+2030, U+2039-203A, U+2044, U+20AC,
+    U+2122, U+2212, U+FB01-FB02;
+}
+
+@font-face {
+  font-family: 'IBM Plex Sans';
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  src: url('../fonts/IBMPlexSans-Italic-Latin1.woff2') format('woff2');
+  unicode-range: U+0000, U+000D, U+0020-007E, U+00A0-00FF, U+0131, U+0152-0153, U+02C6, U+02DA, U+02DC,
+    U+2013-2014, U+2018-201A, U+201C-201E, U+2020-2022, U+2026, U+2030, U+2039-203A, U+2044, U+20AC,
+    U+2122, U+2212, U+FB01-FB02;
+}
+
+@font-face {
+  font-family: 'IBM Plex Sans';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url('../fonts/IBMPlexSans-SemiBold-Latin1.woff2') format('woff2');
+  unicode-range: U+0000, U+000D, U+0020-007E, U+00A0-00FF, U+0131, U+0152-0153, U+02C6, U+02DA, U+02DC,
+    U+2013-2014, U+2018-201A, U+201C-201E, U+2020-2022, U+2026, U+2030, U+2039-203A, U+2044, U+20AC,
+    U+2122, U+2212, U+FB01-FB02;
+}
+
+@font-face {
+  font-family: 'IBM Plex Mono';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('../fonts/IBMPlexMono-Regular-Latin1.woff2') format('woff2');
+  unicode-range: U+0000, U+000D, U+0020-007E, U+00A0-00FF, U+0131, U+0152-0153, U+02C6, U+02DA, U+02DC,
+    U+2013-2014, U+2018-201A, U+201C-201E, U+2020-2022, U+2026, U+2030, U+2039-203A, U+2044, U+20AC,
+    U+2122, U+2212, U+FB01-FB02;
+}
+
+@font-face {
+  font-family: 'IBM Plex Mono';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url('../fonts/IBMPlexMono-Medium-Latin1.woff2') format('woff2');
+  unicode-range: U+0000, U+000D, U+0020-007E, U+00A0-00FF, U+0131, U+0152-0153, U+02C6, U+02DA, U+02DC,
+    U+2013-2014, U+2018-201A, U+201C-201E, U+2020-2022, U+2026, U+2030, U+2039-203A, U+2044, U+20AC,
+    U+2122, U+2212, U+FB01-FB02;
+}
+
+/* Tokens ------------------------------------------------------------------ */
+
+:root {
+  color-scheme: dark;
+
+  --ground: #0b1416;
+  --surface: #11201f;
+  --hairline: #1f3331;
+  --ink: #e8efed;
+  --muted: #9fb3ae;
+  --signal: #3ee6c8;
+  --hover: #7aa2ff;
+
+  --display: 'Space Grotesk', 'Helvetica Neue', Arial, sans-serif;
+  --sans: 'IBM Plex Sans', 'Helvetica Neue', Arial, sans-serif;
+  --mono: 'IBM Plex Mono', ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace;
+
+  --column: 60rem;
+  --measure: 40rem;
+  --colophon-column: 14.875rem;
+  --gutter: 1.5rem;
+  --target: 2.75rem;
+
+  --label-size: 0.8125rem;
+  --label-tracking: 0.1em;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  font-family: var(--sans);
+  font-size: 100%;
+  color: var(--ink);
+  background: var(--ground);
+  line-height: 1.65;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 0 var(--gutter);
+  background: var(--ground);
+}
+
+/* The one content column: masthead, main, and footer share its edges. */
+body > * {
+  width: 100%;
+  max-width: var(--column);
+}
+
+/* Links: ink, with a 2px signal underline. Hover turns the text blue. */
+a {
+  color: var(--ink);
+  text-decoration: underline;
+  text-decoration-color: var(--signal);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.2em;
+}
+
+a:hover {
+  color: var(--hover);
+  text-decoration-color: var(--hover);
+}
+
+/* Every focusable control: a 2px signal ring, clear of the element. */
+:focus-visible {
+  outline: 2px solid var(--signal);
+  outline-offset: 2px;
+}
+
+/* The mono label voice: dates, tags, navigation, numbers' captions, the
+   callout's title, the pager's labels and the colophon label. */
+
+.intro-kicker,
+.masthead-nav,
+.note-card-date,
+.note-meta,
+.note-pager-label,
+.note-source,
+.callout-title,
+.tide-colophon-label {
+  font-family: var(--mono);
+  font-size: var(--label-size);
+  font-weight: 400;
+  line-height: 1.5;
+  letter-spacing: var(--label-tracking);
+  text-transform: uppercase;
+}
+
+/* Masthead ---------------------------------------------------------------- */
+
+/* Title and sections on one baseline, closed by a 2px signal rule. */
+
+.masthead {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  column-gap: var(--gutter);
+  padding: 2rem 0 0.75rem;
+  border-bottom: 2px solid var(--signal);
+}
+
+/* Each masthead link is a flex item, so its padding is real height: at least
+   44px of target, whatever the font. */
+.masthead a {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--target);
+}
+
+.masthead-title {
+  gap: 0.625rem;
+  font-family: var(--display);
+  font-size: 1.375rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  color: var(--ink);
+  text-decoration: none;
+}
+
+/* The 10px signal dot. */
+.masthead-title::before {
+  content: '';
+  flex: none;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--signal);
+}
+
+.masthead-title:hover {
+  color: var(--hover);
+}
+
+.masthead-nav {
+  display: flex;
+  gap: var(--gutter);
+}
+
+.masthead-nav a {
+  color: var(--muted);
+  text-decoration: none;
+}
+
+.masthead-nav a:hover {
+  color: var(--hover);
+}
+
+/* The current place is the signal's role. */
+.masthead-nav a[aria-current='page'] {
+  color: var(--signal);
+  text-decoration: underline;
+  text-decoration-color: var(--signal);
+}
+
+/* Main -------------------------------------------------------------------- */
+
+.tide-main {
+  flex: 1;
+  padding: 4.5rem 0 5.5rem;
+}
+
+/* Index intro ------------------------------------------------------------- */
+
+.intro {
+  max-width: 46rem;
+  margin: 0 0 4.5rem;
+}
+
+.intro-kicker {
+  margin: 0 0 1.25rem;
+  color: var(--signal);
+}
+
+.intro-text {
+  margin: 0;
+  font-family: var(--display);
+  font-size: 1.6875rem;
+  font-weight: 500;
+  line-height: 1.3;
+  letter-spacing: -0.01em;
+}
+
+/* The register ------------------------------------------------------------ */
+
+/* Number, date, then title over description, with hairlines between rows. The
+   source keeps the title first, so a reader without this sheet meets the
+   note's name before its number and date. */
+
+.register {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border-top: 1px solid var(--hairline);
+}
+
+.register > li {
+  border-bottom: 1px solid var(--hairline);
+}
+
+.note-card {
+  display: grid;
+  grid-template-columns: minmax(64px, max-content) 150px minmax(0, 1fr);
+  grid-template-areas:
+    'number date title'
+    'number date description';
+  column-gap: var(--gutter);
+  row-gap: 0.375rem;
+  align-items: baseline;
+  padding: 1.75rem 0;
+}
+
+.note-card-number {
+  grid-area: number;
+  margin: 0;
+}
+
+.register-number {
+  font-family: var(--display);
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  color: var(--signal);
+}
+
+.note-card-number .register-number {
+  font-size: 1.75rem;
+  line-height: 1.1;
+}
+
+.note-card-date {
+  grid-area: date;
+  margin: 0;
+  letter-spacing: 0.08em;
+  white-space: nowrap;
+  color: var(--muted);
+}
+
+.note-card-title {
+  grid-area: title;
+  margin: 0;
+  font-family: var(--display);
+  font-size: 1.75rem;
+  font-weight: 500;
+  line-height: 1.2;
+  letter-spacing: -0.015em;
+}
+
+.note-card-title a {
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.note-card-title a:hover {
+  color: var(--hover);
+  text-decoration: underline;
+  text-decoration-color: var(--hover);
+}
+
+.note-card-description {
+  grid-area: description;
+  margin: 0;
+  max-width: var(--measure);
+  font-size: 1.03125rem;
+  line-height: 1.55;
+  color: var(--muted);
+}
+
+/* A single note ----------------------------------------------------------- */
+
+.note {
+  max-width: var(--measure);
+}
+
+/* The source order is title, then meta; the meta line is lifted above the
+   title here. Nothing in it is focusable, so focus order is unaffected. */
+.note-header {
+  display: flex;
+  flex-direction: column;
+  margin: 0 0 3rem;
+}
+
+.note-meta {
+  order: -1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 1.25rem;
+  margin: 0 0 1.25rem;
+  color: var(--muted);
+}
+
+.note-meta p {
+  margin: 0;
+}
+
+.note-number .register-number {
+  font-family: var(--mono);
+  font-weight: 500;
+}
+
+.note-number {
+  color: var(--signal);
+}
+
+/* Outlined pills, never a fill. */
+.note-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.note-tags li {
+  padding: 0.0625rem 0.625rem;
+  border: 1px solid var(--muted);
+  border-radius: 999px;
+  color: var(--ink);
+}
+
+.note-title,
+.about h1 {
+  margin: 0;
+  font-family: var(--display);
+  font-size: 4rem;
+  font-weight: 700;
+  line-height: 1.02;
+  letter-spacing: -0.03em;
+}
+
+.note-lede {
+  margin: 1.5rem 0 0;
+  font-family: var(--display);
+  font-size: 1.5rem;
+  font-weight: 500;
+  line-height: 1.35;
+  color: var(--muted);
+}
+
+.note-source {
+  margin-top: 3rem;
+  padding-top: 0.5rem;
+  border-top: 1px solid var(--hairline);
+}
+
+.note-source a {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--target);
+}
+
+/* The pager: earlier on the left, later on the right. */
+.note-pager {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--gutter);
+  max-width: var(--measure);
+  margin-top: 3.5rem;
+  padding-top: 1.5rem;
+  border-top: 2px solid var(--signal);
+}
+
+.note-pager p {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  margin: 0;
+}
+
+.note-pager-later {
+  grid-column: 2;
+  text-align: right;
+  align-items: flex-end;
+}
+
+.note-pager-label {
+  color: var(--signal);
+}
+
+.note-pager a {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--target);
+  font-family: var(--display);
+  font-size: 1.25rem;
+  font-weight: 500;
+  line-height: 1.25;
+}
+
+/* Prose: the authored element set ---------------------------------------- */
+
+/* Every element Markdown or MDX can put in a note body or the About page.
+   Body text is the ink at 18px/1.65 on a 640px measure. */
+
+.note-body,
+.about {
+  font-size: 1.125rem;
+  line-height: 1.65;
+}
+
+.about {
+  max-width: var(--measure);
+}
+
+.about h1 {
+  margin-bottom: 3rem;
+}
+
+:where(.note-body, .about) > :first-child {
+  margin-top: 0;
+}
+
+:where(.note-body, .about) :where(p, ul, ol, table, pre, blockquote, figure) {
+  margin: 0 0 1.5rem;
+}
+
+:where(.note-body, .about) h2 {
+  margin: 3rem 0 1rem;
+  font-family: var(--display);
+  font-size: 2rem;
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+}
+
+:where(.note-body, .about) h3 {
+  margin: 2.25rem 0 0.75rem;
+  font-family: var(--display);
+  font-size: 1.375rem;
+  font-weight: 500;
+  line-height: 1.3;
+}
+
+:where(.note-body, .about) :where(strong, b) {
+  font-weight: 600;
+}
+
+:where(.note-body, .about) :where(ul, ol) {
+  padding-left: 1.5rem;
+}
+
+:where(.note-body, .about) li {
+  margin: 0.375rem 0;
+}
+
+:where(.note-body, .about) li::marker {
+  color: var(--signal);
+}
+
+:where(.note-body, .about) ol li::marker {
+  font-family: var(--mono);
+  font-size: 0.9375rem;
+}
+
+/* Inline code: the signal on the surface. Code is carved out of the colour
+   roles (see the header). */
+:where(.note-body, .about) :not(pre) > code {
+  padding: 0.0625rem 0.3125rem;
+  border-radius: 3px;
+  font-family: var(--mono);
+  font-size: 0.9em;
+  color: var(--signal);
+  background: var(--surface);
+}
+
+:where(.note-body, .about) blockquote {
+  margin-left: 0;
+  margin-right: 0;
+  padding: 0 0 0 1.25rem;
+  border-left: 2px solid var(--signal);
+  font-size: 1.25rem;
+  line-height: 1.5;
+  color: var(--muted);
+}
+
+:where(.note-body, .about) blockquote > :last-child {
+  margin-bottom: 0;
+}
+
+:where(.note-body, .about) hr {
+  width: 64px;
+  height: 2px;
+  margin: 3rem 0;
+  border: 0;
+  background: var(--signal);
+}
+
+:where(.note-body, .about) table {
+  width: 100%;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+}
+
+:where(.note-body, .about) th {
+  padding: 0.5rem 0.75rem 0.5rem 0;
+  border-bottom: 1px solid var(--signal);
+  font-family: var(--mono);
+  font-size: var(--label-size);
+  font-weight: 500;
+  letter-spacing: var(--label-tracking);
+  text-transform: uppercase;
+  text-align: left;
+  color: var(--signal);
+}
+
+:where(.note-body, .about) td {
+  padding: 0.625rem 0.75rem 0.625rem 0;
+  border-bottom: 1px solid var(--hairline);
+  vertical-align: top;
+}
+
+/* Code blocks: the surface, a 2px signal top edge, no radius. */
+:where(.note-body, .about) pre {
+  overflow-x: auto;
+  padding: 1rem 1.25rem;
+  border-top: 2px solid var(--signal);
+  border-radius: 0;
+  background: var(--surface);
+  font-family: var(--mono);
+  font-size: 0.90625rem;
+  line-height: 1.65;
+  color: var(--ink);
+  tab-size: 2;
+}
+
+:where(.note-body, .about) pre code {
+  font: inherit;
+  color: inherit;
+  background: none;
+}
+
+/* Prism's token classes. Comments are muted, keywords the signal, numbers and
+   strings the blue under the code carve-out; every other token stays ink. */
+.token.comment,
+.token.prolog,
+.token.doctype,
+.token.cdata {
+  color: var(--muted);
+  font-style: italic;
+}
+
+.token.keyword,
+.token.atrule,
+.token.important,
+.token.builtin {
+  color: var(--signal);
+}
+
+.token.number,
+.token.string,
+.token.char,
+.token.attr-value,
+.token.regex,
+.token.url,
+.token.boolean {
+  color: var(--hover);
+}
+
+/* Images: a 1px signal frame; the caption in mono with a numbered label in
+   the signal. The FIG numeral is a CSS counter, never markup, so the
+   authored words are the same in every design. */
+:where(.note-body, .about) {
+  counter-reset: figure;
+}
+
+:where(.note-body, .about) img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  border: 1px solid var(--signal);
+}
+
+:where(.note-body, .about) figure {
+  margin-left: 0;
+  margin-right: 0;
+  counter-increment: figure;
+}
+
+:where(.note-body, .about) figcaption {
+  margin-top: 0.625rem;
+  font-family: var(--mono);
+  font-size: var(--label-size);
+  line-height: 1.5;
+  color: var(--muted);
+}
+
+:where(.note-body, .about) figcaption::before {
+  content: 'FIG ' counter(figure, decimal-leading-zero) '\2002';
+  color: var(--signal);
+  letter-spacing: var(--label-tracking);
+}
+
+/* The Callout component --------------------------------------------------- */
+
+/* The surface, a 2px signal edge, and the title on its own line. */
+
+.callout {
+  margin: 2.5rem 0;
+  padding: 1.25rem 1.5rem;
+  border-left: 2px solid var(--signal);
+  background: var(--surface);
+}
+
+.callout > p {
+  margin: 0;
+}
+
+.callout > .callout-title {
+  margin-bottom: 0.5rem;
+  color: var(--signal);
+}
+
+.callout-note {
+  font-size: 1.125rem;
+  line-height: 1.6;
+}
+
+/* Footer ------------------------------------------------------------------ */
+
+/* The colophon label hangs in a left column over a 2px signal rule. */
+
+.tide-footer {
+  display: grid;
+  grid-template-columns: var(--colophon-column) minmax(0, 1fr);
+  column-gap: var(--gutter);
+  row-gap: 0.625rem;
+  align-items: baseline;
+  padding: 1.75rem 0 3.5rem;
+  border-top: 2px solid var(--signal);
+  color: var(--muted);
+  font-size: 0.9375rem;
+  line-height: 1.6;
+}
+
+.tide-footer > * {
+  grid-column: 2;
+  margin: 0;
+}
+
+.tide-footer > .tide-colophon-label {
+  grid-column: 1;
+  grid-row: 1;
+  color: var(--signal);
+}
+
+.tide-terms {
+  list-style: none;
+  padding: 0;
+}
+
+.tide-terms li {
+  margin: 0.25rem 0;
+}
+
+/* No hover ---------------------------------------------------------------- */
+
+/* The masthead title, the masthead sections and the register titles are the
+   only links without an underline at rest, and they gain colour on hover. A
+   touch screen or an e-reader has no hover, so there they are underlined at
+   rest like every other link. The e-ink layer below repeats this, for a panel
+   that misreports `hover`. */
+
+@media (hover: none) {
+  .masthead-title,
+  .masthead-nav a,
+  .note-card-title a {
+    text-decoration: underline;
+    text-decoration-color: var(--signal);
+  }
+}
+
+/* Narrow screens ---------------------------------------------------------- */
+
+/* The register folds to two columns (number, then the rest), the colophon
+   label sits above the colophon, and the display sizes step down. */
+
+@media (max-width: 40rem) {
+  .masthead {
+    padding-top: 1rem;
+  }
+
+  .masthead-title {
+    font-size: 1.1875rem;
+  }
+
+  .tide-main {
+    padding: 2.75rem 0 4rem;
+  }
+
+  .intro {
+    margin-bottom: 3rem;
+  }
+
+  .intro-text {
+    font-size: 1.375rem;
+  }
+
+  .note-card {
+    grid-template-columns: minmax(48px, max-content) minmax(0, 1fr);
+    grid-template-areas:
+      'number date'
+      'number title'
+      'number description';
+    column-gap: 1rem;
+    row-gap: 0.25rem;
+    padding: 1.375rem 0;
+  }
+
+  .note-card-number .register-number,
+  .note-card-title {
+    font-size: 1.375rem;
+  }
+
+  .note-title,
+  .about h1 {
+    font-size: 2.75rem;
+  }
+
+  .note-lede {
+    font-size: 1.25rem;
+  }
+
+  .note-pager {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .note-pager-later {
+    grid-column: 1;
+    text-align: left;
+    align-items: flex-start;
+  }
+
+  .tide-footer {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .tide-footer > *,
+  .tide-footer > .tide-colophon-label {
+    grid-column: 1;
+    grid-row: auto;
+  }
+}
+
+/* E-ink ------------------------------------------------------------------- */
+
+/* A panel supplies its own paper and softens its own black, so it is sent the
+   plainest values there are: black on white, the surface and every rule
+   collapsed into them, and the accent dropped because a panel renders it as the
+   same dark grey as the text. Links stay marked by their underline. The colour
+   scheme goes back to light, so form controls and scrollbars follow. */
+
+@media (monochrome), (update: slow) {
+  :root {
+    color-scheme: light;
+
+    --ground: #fff;
+    --surface: #fff;
+    --hairline: #000;
+    --ink: #000;
+    --muted: #000;
+    --signal: #000;
+    --hover: #000;
+  }
+
+  .token {
+    font-style: normal;
+  }
+
+  .masthead-title,
+  .masthead-nav a,
+  .note-card-title a {
+    text-decoration: underline;
+  }
+}

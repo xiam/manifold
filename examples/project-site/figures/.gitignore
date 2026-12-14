@@ -1,0 +1,3 @@
+# The Typst binary that `pnpm run figures:bootstrap` downloads and verifies
+# against lock.json. Per platform, so never committed.
+.bin/

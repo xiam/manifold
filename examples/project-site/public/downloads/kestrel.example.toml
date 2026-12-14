@@ -1,0 +1,16 @@
+# kestrel.toml — a nightly backup of two directories.
+# Save this file as ~/kestrel.toml and change the paths.
+
+[[job]]
+name = "documents"
+source = "~/Documents"
+destination = "/mnt/backup/documents"
+schedule = "daily at 02:00"
+keep = 7
+
+[[job]]
+name = "photos"
+source = "~/Pictures"
+destination = "/mnt/backup/photos"
+schedule = "daily at 02:30"
+keep = 7

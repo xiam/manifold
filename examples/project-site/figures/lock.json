@@ -1,0 +1,135 @@
+{
+  "//": "The complete input closure of this site's figures. Hand-maintained; scripts/figures.mjs verifies every digest here against the committed tree (pnpm run figures:verify) and the bootstrap download against typst.platforms. Changing an entry is changing an input: rebuild the figures (pnpm run figures:build) in the same commit. `notices` are the license texts and copyright notices of the inputs that their own trees do not carry (the GPL text the LGPL builds on; the Graphviz and Expat notices for the code compiled into diagraph.wasm); they are held to their digests too. See figures/LICENSES.md for each license.",
+  "typst": {
+    "version": "0.14.2",
+    "platforms": {
+      "linux-x64": {
+        "url": "https://github.com/typst/typst/releases/download/v0.14.2/typst-x86_64-unknown-linux-musl.tar.xz",
+        "archiveSha256": "a6044cbad2a954deb921167e257e120ac0a16b20339ec01121194ff9d394996d",
+        "member": "typst-x86_64-unknown-linux-musl/typst",
+        "binarySha256": "3ac6b84150c50a694d44134dc201624fbdc44f705b9992124a13474ddf8c6413"
+      },
+      "linux-arm64": {
+        "url": "https://github.com/typst/typst/releases/download/v0.14.2/typst-aarch64-unknown-linux-musl.tar.xz",
+        "archiveSha256": "491b101aa40a3a7ea82a3f8a6232cabb4e6a7e233810082e5ac812d43fdcd47a",
+        "member": "typst-aarch64-unknown-linux-musl/typst",
+        "binarySha256": "e96d316a5301b98104ddd2fdc3c5555ff402a786e9174c6a2596769f784ea50f"
+      },
+      "darwin-x64": {
+        "url": "https://github.com/typst/typst/releases/download/v0.14.2/typst-x86_64-apple-darwin.tar.xz",
+        "archiveSha256": "4e91d8e1e33ab164f949c5762e01ee3faa585c8615a2a6bd5e3677fa8506b249",
+        "member": "typst-x86_64-apple-darwin/typst",
+        "binarySha256": "30a58ba4b6ea9e0a005ceb2edf9902147a4b704c924661b147b51a7265929f4d"
+      },
+      "darwin-arm64": {
+        "url": "https://github.com/typst/typst/releases/download/v0.14.2/typst-aarch64-apple-darwin.tar.xz",
+        "archiveSha256": "470aa49a2298d20b65c119a10e4ff8808550453e0cb4d85625b89caf0cedf048",
+        "member": "typst-aarch64-apple-darwin/typst",
+        "binarySha256": "6ea59cf02d3cdfcc0e6fecb856fee3242807b6869a691d823d3ca213c6a941da"
+      }
+    }
+  },
+  "packages": [
+    {
+      "namespace": "preview",
+      "name": "cetz",
+      "version": "0.3.4",
+      "source": "https://packages.typst.org/preview/cetz-0.3.4.tar.gz",
+      "archiveSha256": "4f4b5a8d311d519e749940a766fe50521e40c041129e1c91af0c42e61f307514",
+      "license": "LGPL-3.0-or-later",
+      "treeSha256": "21cede2143415844e68b46fe4e722c4c861119c8e3309e7c6df6ba2fc3423081"
+    },
+    {
+      "namespace": "preview",
+      "name": "cetz",
+      "version": "0.5.2",
+      "source": "https://packages.typst.org/preview/cetz-0.5.2.tar.gz",
+      "archiveSha256": "77cf8490114ae04c6e665a11efa691d284a0cadb9719771b5708c1197292f23f",
+      "license": "LGPL-3.0-or-later",
+      "treeSha256": "86e543cdc485096efbb9b4259c880d832b8f76737d51c22b2a975a1f0e935734"
+    },
+    {
+      "namespace": "preview",
+      "name": "cetz-plot",
+      "version": "0.1.4",
+      "source": "https://packages.typst.org/preview/cetz-plot-0.1.4.tar.gz",
+      "archiveSha256": "13170258be0761701e57141081e1f6f029bc8967988f549a3b089289a1347936",
+      "license": "LGPL-3.0-or-later",
+      "treeSha256": "c15621a7a58ada0336579813e08b163c3bf09758d73d755c5352f9fafc3f37f9"
+    },
+    {
+      "namespace": "preview",
+      "name": "diagraph",
+      "version": "0.3.8",
+      "source": "https://packages.typst.org/preview/diagraph-0.3.8.tar.gz",
+      "archiveSha256": "d30c07d02762f74fa24493bc34a7e0c309444efe29bd0bf09bb918e41d0286ba",
+      "license": "MIT",
+      "treeSha256": "107f8e0637a6b691388ddbcb5afb143da66fb8d62bdcc4ed34a2c945a0fedb46"
+    },
+    {
+      "namespace": "preview",
+      "name": "fletcher",
+      "version": "0.5.8",
+      "source": "https://packages.typst.org/preview/fletcher-0.5.8.tar.gz",
+      "archiveSha256": "a61883a4af4ca923a37c597900e674f40dad3f7bde3f2a3d8fe8042e6ca8a66b",
+      "license": "MIT",
+      "treeSha256": "9427a43b0a40369b06a5944364196feaee47771ef08582def4f6f6962a46a1d5"
+    },
+    {
+      "namespace": "preview",
+      "name": "oxifmt",
+      "version": "0.2.1",
+      "source": "https://packages.typst.org/preview/oxifmt-0.2.1.tar.gz",
+      "archiveSha256": "16fac2923032c59727de01e84d42cac45e8790da28df56effca49f4de41b09d9",
+      "license": "MIT-0",
+      "treeSha256": "8eae1631a032ba4141699118f4b101632d8e731fad95b0e4da9921574f0f2cd3"
+    },
+    {
+      "namespace": "preview",
+      "name": "oxifmt",
+      "version": "1.0.0",
+      "source": "https://packages.typst.org/preview/oxifmt-1.0.0.tar.gz",
+      "archiveSha256": "7d17a1fc8ad01740ec3cb2b03c7360a4225ff9318e5710765fa98ea6fd59594f",
+      "license": "MIT OR Apache-2.0",
+      "treeSha256": "4aec7e015813def9810bf0b8eb67be2fdb8e5704388af758c80b70992ea8c2bf"
+    }
+  ],
+  "fonts": [
+    {
+      "file": "DejaVuSans.ttf",
+      "family": "DejaVu Sans",
+      "source": "https://github.com/dejavu-fonts/dejavu-fonts/releases/download/version_2_37/dejavu-fonts-ttf-2.37.tar.bz2",
+      "sourceSha256": "fa9ca4d13871dd122f61258a80d01751d603b4d3ee14095d65453b4e846e17d7",
+      "license": "Bitstream-Vera AND LicenseRef-Arev-Fonts (DejaVu fonts license, figures/fonts/LICENSE)",
+      "sha256": "7da195a74c55bef988d0d48f9508bd5d849425c1770dba5d7bfc6ce9ed848954"
+    },
+    {
+      "file": "DejaVuSans-Bold.ttf",
+      "family": "DejaVu Sans",
+      "source": "https://github.com/dejavu-fonts/dejavu-fonts/releases/download/version_2_37/dejavu-fonts-ttf-2.37.tar.bz2",
+      "sourceSha256": "fa9ca4d13871dd122f61258a80d01751d603b4d3ee14095d65453b4e846e17d7",
+      "license": "Bitstream-Vera AND LicenseRef-Arev-Fonts (DejaVu fonts license, figures/fonts/LICENSE)",
+      "sha256": "e6476c1b80502924294eed40894c5b18e06c181444ca953e5334262df9c27724"
+    }
+  ],
+  "notices": [
+    {
+      "file": "licenses/GPL-3.0.txt",
+      "for": "cetz 0.3.4, cetz 0.5.2 and cetz-plot 0.1.4 (LGPL-3.0-or-later builds on the GPL-3.0)",
+      "source": "https://www.gnu.org/licenses/gpl-3.0.txt",
+      "sha256": "3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986"
+    },
+    {
+      "file": "licenses/EPL-1.0.txt",
+      "for": "Graphviz 16.1.0, compiled into diagraph 0.3.8's graphviz_interface/diagraph.wasm",
+      "source": "https://raw.githubusercontent.com/spdx/license-list-data/main/text/EPL-1.0.txt",
+      "sha256": "f3d8dc494be2e7ea9cd31ac2fb902e35dce7ff8181b9b30d05861b47c339cb25"
+    },
+    {
+      "file": "licenses/Expat-2.7.5-COPYING.txt",
+      "for": "libexpat 2.7.5, compiled into diagraph 0.3.8's graphviz_interface/diagraph.wasm",
+      "source": "https://raw.githubusercontent.com/libexpat/libexpat/R_2_7_5/expat/COPYING",
+      "sha256": "31b15de82aa19a845156169a17a5488bf597e561b2c318d159ed583139b25e87"
+    }
+  ]
+}

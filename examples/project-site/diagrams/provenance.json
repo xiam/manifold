@@ -1,0 +1,165 @@
+{
+  "typst": {
+    "//": "Written by manifold figures build for the Typst figures in figures/figures.json. Do not edit by hand: rebuild offline. manifold figures check and manifold verify hold every digest here to the committed sources, theme, packaged normalizer, lock and outputs.",
+    "generator": {
+      "name": "typst",
+      "version": "0.14.2",
+      "platform": "linux-x64",
+      "binarySha256": "3ac6b84150c50a694d44134dc201624fbdc44f705b9992124a13474ddf8c6413",
+      "flags": [
+        "--root",
+        "figures",
+        "--ignore-system-fonts",
+        "--font-path",
+        "figures/fonts",
+        "--package-path",
+        "figures/packages",
+        "--package-cache-path",
+        "figures/packages",
+        "--format",
+        "svg"
+      ],
+      "offline": "http://127.0.0.1:9"
+    },
+    "packages": [
+      {
+        "id": "@preview/cetz:0.3.4",
+        "treeSha256": "21cede2143415844e68b46fe4e722c4c861119c8e3309e7c6df6ba2fc3423081"
+      },
+      {
+        "id": "@preview/cetz:0.5.2",
+        "treeSha256": "86e543cdc485096efbb9b4259c880d832b8f76737d51c22b2a975a1f0e935734"
+      },
+      {
+        "id": "@preview/cetz-plot:0.1.4",
+        "treeSha256": "c15621a7a58ada0336579813e08b163c3bf09758d73d755c5352f9fafc3f37f9"
+      },
+      {
+        "id": "@preview/diagraph:0.3.8",
+        "treeSha256": "107f8e0637a6b691388ddbcb5afb143da66fb8d62bdcc4ed34a2c945a0fedb46"
+      },
+      {
+        "id": "@preview/fletcher:0.5.8",
+        "treeSha256": "9427a43b0a40369b06a5944364196feaee47771ef08582def4f6f6962a46a1d5"
+      },
+      {
+        "id": "@preview/oxifmt:0.2.1",
+        "treeSha256": "8eae1631a032ba4141699118f4b101632d8e731fad95b0e4da9921574f0f2cd3"
+      },
+      {
+        "id": "@preview/oxifmt:1.0.0",
+        "treeSha256": "4aec7e015813def9810bf0b8eb67be2fdb8e5704388af758c80b70992ea8c2bf"
+      }
+    ],
+    "fonts": [
+      {
+        "file": "DejaVuSans.ttf",
+        "sha256": "7da195a74c55bef988d0d48f9508bd5d849425c1770dba5d7bfc6ce9ed848954"
+      },
+      {
+        "file": "DejaVuSans-Bold.ttf",
+        "sha256": "e6476c1b80502924294eed40894c5b18e06c181444ca953e5334262df9c27724"
+      }
+    ],
+    "theme": {
+      "path": "figures/theme.typ",
+      "sha256": "e04255dcd067eeace36c616de5bbd81e34921c6ce1d17cb80a4555ada0009e45"
+    },
+    "normalizer": {
+      "id": "@maquinista-dev/manifold/tools/flatten-svg",
+      "sha256": "3eb2aadddb0c6d3a08e212ad6c487ef627b431b2b42d4ad12240425eef5943cd"
+    },
+    "figures": [
+      {
+        "name": "backup-flow",
+        "kind": "fletcher",
+        "source": "figures/backup-flow.typ",
+        "sourceSha256": "2d9e6c381cd920b75c10112cda50bb54349cdf3476818169bf0fb7bb8fed98c5",
+        "inputs": [
+          {
+            "path": "figures/backup-flow.typ",
+            "sha256": "2d9e6c381cd920b75c10112cda50bb54349cdf3476818169bf0fb7bb8fed98c5"
+          },
+          {
+            "path": "figures/theme.typ",
+            "sha256": "e04255dcd067eeace36c616de5bbd81e34921c6ce1d17cb80a4555ada0009e45"
+          }
+        ],
+        "output": "public/diagrams/backup-flow.svg",
+        "outputSha256": "f9ff54a066f2ef639b44c553761ce7e2a54ac8cc19cd81566b9738d74b683460"
+      },
+      {
+        "name": "architecture",
+        "kind": "fletcher",
+        "source": "figures/architecture.typ",
+        "sourceSha256": "5409d2263ff39d457f62f1823f8aad90be229464074277748be9bb97b8eb4cb0",
+        "inputs": [
+          {
+            "path": "figures/architecture.typ",
+            "sha256": "5409d2263ff39d457f62f1823f8aad90be229464074277748be9bb97b8eb4cb0"
+          },
+          {
+            "path": "figures/theme.typ",
+            "sha256": "e04255dcd067eeace36c616de5bbd81e34921c6ce1d17cb80a4555ada0009e45"
+          }
+        ],
+        "output": "public/diagrams/architecture.svg",
+        "outputSha256": "5c29085a874c365124454465176ef15eb63f15517889b91731127086b96e252a"
+      },
+      {
+        "name": "job-states",
+        "kind": "diagraph",
+        "source": "figures/job-states.typ",
+        "sourceSha256": "90c61dd1e940bdbb14c723f7980278b13183ed437e579f7f567cc2c70d8b4544",
+        "inputs": [
+          {
+            "path": "figures/job-states.typ",
+            "sha256": "90c61dd1e940bdbb14c723f7980278b13183ed437e579f7f567cc2c70d8b4544"
+          },
+          {
+            "path": "figures/theme.typ",
+            "sha256": "e04255dcd067eeace36c616de5bbd81e34921c6ce1d17cb80a4555ada0009e45"
+          }
+        ],
+        "output": "public/diagrams/job-states.svg",
+        "outputSha256": "6b9e42f0142dd33b3e26a38bbdd3a9251e6fec140470f670cbc4e2dda88cd3b5"
+      },
+      {
+        "name": "snapshot-usage",
+        "kind": "cetz-plot",
+        "source": "figures/snapshot-usage.typ",
+        "sourceSha256": "132df81cc74459ee7f656df0f9fcd825fb0a25abdd7791f3b45bd4adb5f5ffbe",
+        "inputs": [
+          {
+            "path": "figures/snapshot-usage.typ",
+            "sha256": "132df81cc74459ee7f656df0f9fcd825fb0a25abdd7791f3b45bd4adb5f5ffbe"
+          },
+          {
+            "path": "figures/theme.typ",
+            "sha256": "e04255dcd067eeace36c616de5bbd81e34921c6ce1d17cb80a4555ada0009e45"
+          }
+        ],
+        "output": "public/diagrams/snapshot-usage.svg",
+        "outputSha256": "8410c7ef31a9ea35b342730d5c1baa10cc5c14e5f226585d40c86099d3ee2738"
+      },
+      {
+        "name": "retention-sets",
+        "kind": "cetz",
+        "source": "figures/retention-sets.typ",
+        "sourceSha256": "ccda25a5e3050de8e66216e9b03a7f9138bb4958d64d2b7227b6740ada3be07b",
+        "inputs": [
+          {
+            "path": "figures/retention-sets.typ",
+            "sha256": "ccda25a5e3050de8e66216e9b03a7f9138bb4958d64d2b7227b6740ada3be07b"
+          },
+          {
+            "path": "figures/theme.typ",
+            "sha256": "e04255dcd067eeace36c616de5bbd81e34921c6ce1d17cb80a4555ada0009e45"
+          }
+        ],
+        "output": "public/diagrams/retention-sets.svg",
+        "outputSha256": "b7a81386e8461c338de3710e1cd5ef7ddae60d82c88c7159f68a819dcd3e1f71"
+      }
+    ]
+  }
+}

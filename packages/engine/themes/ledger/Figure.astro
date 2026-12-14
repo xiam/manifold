@@ -1,0 +1,18 @@
+---
+/*
+ * A local image with a caption, through Astro's asset pipeline
+ * (@maquinista-dev/manifold/themes, FigureProps). Ledger uses one `src` at the
+ * file's own size, raster or SVG.
+ */
+import { Image } from 'astro:assets';
+import { figureWords, type FigureProps } from '@maquinista-dev/manifold/themes';
+
+type Props = FigureProps;
+const { src } = Astro.props;
+const { alt, caption } = figureWords(Astro.props);
+---
+
+<figure class="lg-figure" data-component="Figure">
+  <div class="lg-figure-frame"><Image src={src} alt={alt} /></div>
+  <figcaption><span>{caption}</span></figcaption>
+</figure>

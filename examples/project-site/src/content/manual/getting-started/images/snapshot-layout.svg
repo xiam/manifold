@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="200" viewBox="0 0 480 200" font-family="system-ui, sans-serif" font-size="14">
+  <rect x="1" y="1" width="478" height="198" rx="8" fill="#ffffff" stroke="#2e6eaa" stroke-width="2"/>
+  <text x="20" y="34" font-weight="600" fill="#1d2733">destination/</text>
+  <line x1="32" y1="44" x2="32" y2="176" stroke="#2e6eaa" stroke-width="2"/>
+  <line x1="32" y1="66" x2="52" y2="66" stroke="#2e6eaa" stroke-width="2"/>
+  <text x="60" y="71" fill="#1d2733">2026-10-14T02:00/</text>
+  <line x1="32" y1="104" x2="52" y2="104" stroke="#2e6eaa" stroke-width="2"/>
+  <text x="60" y="109" fill="#1d2733">2026-10-15T02:00/</text>
+  <line x1="32" y1="142" x2="52" y2="142" stroke="#2e6eaa" stroke-width="2"/>
+  <text x="60" y="147" fill="#1d2733">2026-10-16T02:00/</text>
+  <text x="250" y="147" fill="#2e6eaa">newest: never deleted</text>
+  <line x1="32" y1="176" x2="52" y2="176" stroke="#2e6eaa" stroke-width="2"/>
+  <text x="60" y="181" fill="#1d2733">kestrel.lock</text>
+</svg>

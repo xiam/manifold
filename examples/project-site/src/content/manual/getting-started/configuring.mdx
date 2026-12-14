@@ -1,0 +1,43 @@
+---
+title: Configuring jobs
+description: The kestrel.toml file — jobs, schedules, and retention.
+related:
+  - /manual/reference/commands/#kestrel-run
+---
+
+Kestrel reads one file, `kestrel.toml`, written in
+[TOML](https://toml.io/en/v1.0.0). Each `[[job]]` table is one backup job.
+
+## Jobs
+
+A job names a `source` directory and a `destination` directory. Both are
+required.
+
+## Schedules
+
+A schedule is plain English: `"hourly"`, `"daily at 02:00"` or
+`"weekly on sunday at 03:30"`.
+
+<Note title="Times are local" note="Kestrel reads schedule times in the machine's local time zone, and skips a run that a clock change makes ambiguous." />
+
+## Retention
+
+`keep = 7` keeps the seven newest snapshots and deletes the rest. Kestrel never
+deletes the newest snapshot, whatever `keep` says.
+
+<Diagram src="/diagrams/retention-window.svg" alt="Nine snapshots, of which keep = 7 keeps the seven newest" caption="Retention with keep = 7" description="Nine snapshots in time order, oldest first. The two oldest are deleted; the seven newest, including the newest, are kept." />
+
+As sets, the same rule says that the newest snapshot is always among the kept
+ones:
+
+<Diagram src="/diagrams/retention-sets.svg" alt="Euler diagram: the newest snapshot lies inside the kept snapshots, which lie inside all snapshots" caption="What keep keeps, as sets" description="All n snapshots form the set S. The kept snapshots K are a subset of S with min(n, keep) members; the rest, n minus the size of K, are deleted. The newest snapshot N lies inside K, so N is a subset of K, which is a subset of S, for every keep of at least 1." />
+
+## What a run does
+
+Each run reads the source, writes one snapshot, and then applies `keep`:
+
+<Diagram src="/diagrams/backup-flow.svg" alt="How a Kestrel job runs, as a flow chart" caption="How a Kestrel job runs" description="The schedule starts a job. The job reads the source directory and writes a new snapshot to the destination. Then it counts the snapshots there. If there are more than keep, it deletes the oldest, but never the newest." />
+
+A run moves through a few states:
+
+<Diagram src="/diagrams/job-states.svg" alt="State machine of one Kestrel job run" caption="The states of one run" description="A run starts idle. The schedule moves it to running. Writing the snapshot moves it to pruning, which deletes the oldest snapshot until no more than keep remain and then moves to done. An error while running moves it to failed, and the next run starts idle again." />

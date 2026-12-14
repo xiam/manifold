@@ -1,0 +1,10 @@
+{
+  "//": "The figures this site builds with Typst, authored by hand: each figure's name, kind and source. `pnpm run figures:build` compiles each source offline against the inputs in lock.json, flattens and scans the SVG, and writes the output and diagrams/provenance.json. The kind selects the flattener's visual-equivalence limit. See README.md, \"The Typst figure toolchain\".",
+  "figures": [
+    { "name": "backup-flow", "kind": "fletcher", "source": "figures/backup-flow.typ", "output": "public/diagrams/backup-flow.svg" },
+    { "name": "architecture", "kind": "fletcher", "source": "figures/architecture.typ", "output": "public/diagrams/architecture.svg" },
+    { "name": "job-states", "kind": "diagraph", "source": "figures/job-states.typ", "output": "public/diagrams/job-states.svg" },
+    { "name": "snapshot-usage", "kind": "cetz-plot", "source": "figures/snapshot-usage.typ", "output": "public/diagrams/snapshot-usage.svg" },
+    { "name": "retention-sets", "kind": "cetz", "source": "figures/retention-sets.typ", "output": "public/diagrams/retention-sets.svg" }
+  ]
+}

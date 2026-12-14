@@ -1,0 +1,48 @@
+---
+import Head from '../Head.astro';
+import { CODE_COPY_SCRIPT, themeSiteHref, type LandingProps } from '@maquinista-dev/manifold/themes';
+import './theme.css';
+
+type Props = LandingProps;
+const { head, landing, site } = Astro.props;
+const href = (target: string) => themeSiteHref(site.base, target, site.site);
+---
+
+<!doctype html>
+<html lang={site.lang}>
+  <head><Head head={head} /></head>
+  <body>
+    <div class="hb-landing">
+      <p class="hb-masthead">{site.title}</p>
+      <header class="hb-hero">
+        {landing.eyebrow && <p class="hb-eyebrow">{landing.eyebrow}</p>}
+        <h1>{landing.headline}</h1>
+        <p class="hb-lede">{landing.lede}</p>
+        <p class="hb-actions">
+          <a class="primary" href={href(landing.primary.href)}>{landing.primary.label}</a>
+          <a href={href(landing.secondary.href)}>{landing.secondary.label}</a>
+        </p>
+        <p class="hb-install-caption">{landing.install.label}</p>
+        <pre class="hb-install"><code>{landing.install.command}</code></pre>
+        {landing.install.note && <p>{landing.install.note}</p>}
+      </header>
+      <section class="hb-features" data-feature-count={String(landing.features.length)}>
+        {landing.features.map((feature) => (
+          <article>
+            <h2>{feature.title}</h2>
+            <p>{feature.body}</p>
+          </article>
+        ))}
+      </section>
+      <footer class="hb-closing">
+        <p>
+          {landing.closing.heading && <><strong>{landing.closing.heading}</strong>{' '}</>}
+          {landing.closing.body}{' '}
+          <a href={href(landing.closing.link.href)}>{landing.closing.link.label}</a>
+        </p>
+        <p class="hb-foot">{site.title} · <a rel="license" href={href(site.contentLicense.url)}>{site.contentLicense.name}</a></p>
+      </footer>
+    </div>
+    <script is:inline data-manifold-copy set:html={CODE_COPY_SCRIPT} />
+  </body>
+</html>

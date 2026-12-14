@@ -1,0 +1,64 @@
+---
+/**
+ * The page shell. Every page's discovery record — canonical, Open Graph,
+ * twitter:card, and JSON-LD — is the engine's `buildDiscovery`; this layout
+ * supplies the page identity and the structured-data request and emits what
+ * comes back. The engine never infers which JSON-LD a page wants from its URL,
+ * so a page that wants a profile says so (`about.astro`), and the index says
+ * nothing and gets none.
+ */
+import {
+  buildDiscovery,
+  composePageTitle,
+  serializeJsonLd,
+  type StructuredDataRequest,
+} from '@maquinista-dev/manifold/metadata';
+import { SITE, sitePath } from '../consts';
+import Masthead from '../components/Masthead.astro';
+import Footer from '../components/Footer.astro';
+import '../styles/global.css';
+
+interface Props {
+  title?: string;
+  description?: string;
+  structuredData?: StructuredDataRequest;
+}
+
+const { title, description = SITE.description, structuredData = { kind: 'none' } } = Astro.props;
+
+const canonical = new URL(Astro.url.pathname, SITE.site);
+const discovery = buildDiscovery({
+  page: { url: canonical, title: title ?? '', description },
+  structuredData,
+  site: SITE,
+});
+const documentTitle = composePageTitle(title, SITE.title);
+---
+
+<!doctype html>
+<html lang={SITE.lang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{documentTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={discovery.canonical.href} />
+    <link rel="alternate" type="application/rss+xml" title={SITE.title} href={new URL(sitePath('/rss.xml'), SITE.site).href} />
+
+    <meta property="og:title" content={discovery.openGraph.title} />
+    <meta property="og:type" content={discovery.openGraph.type} />
+    <meta property="og:site_name" content={discovery.openGraph.siteName} />
+    <meta property="og:description" content={discovery.openGraph.description} />
+    <meta property="og:url" content={discovery.openGraph.url.href} />
+    <meta name="twitter:card" content={discovery.twitterCard} />
+
+    {discovery.jsonLd && <script type="application/ld+json" set:html={serializeJsonLd(discovery.jsonLd)} />}
+  </head>
+  <body>
+    <Masthead />
+    <main class="tide-main">
+      <slot />
+    </main>
+    <Footer />
+  </body>
+</html>

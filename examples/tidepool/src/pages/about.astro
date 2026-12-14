@@ -1,0 +1,37 @@
+---
+import type { StructuredDataRequest } from '@maquinista-dev/manifold/metadata';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { SITE } from '../consts';
+
+// A profile page: the engine builds ProfilePage + nested Person from SITE alone.
+// Because this publication sets `contact` and `sameAs`, the engine derives
+// Person.email and Person.sameAs from them — the optional mapping the first
+// consumer leaves out. The page carries no identity payload of its own.
+const structuredData: StructuredDataRequest = { kind: 'profile' };
+---
+
+<BaseLayout title="About" structuredData={structuredData}>
+  <article class="about">
+    <h1>About {SITE.title}</h1>
+    <p>
+      {SITE.title} is a one-person logbook of the rocky shore, kept by {SITE.author}.
+      It began as a waterproof notebook and a bad habit of losing it, and became a
+      website for the simple reason that a website does not fall in a rock pool.
+    </p>
+    <p>
+      Every note is written the evening it was collected, while the shore is still
+      legible in memory. There is no schedule; the tide keeps one, and that is
+      enough.
+    </p>
+    <p>
+      The notes are offered under
+      <a rel="license" href={SITE.contentLicense.url}>{SITE.contentLicense.name}</a> —
+      take them, adapt them, and pass your version on under the same terms. If you
+      want the exact text of a note rather than the rendered page, every note links
+      its own source.
+    </p>
+    <p>
+      Write with a correction or a sighting: <a href={`mailto:${SITE.contact}`}>{SITE.contact}</a>.
+    </p>
+  </article>
+</BaseLayout>

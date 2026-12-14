@@ -1,0 +1,29 @@
+---
+/*
+ * The site index at the foot of every page: one column per top-level group,
+ * each a small-caps label over its pages. The current page is marked.
+ */
+import type { NavigationItem } from '@maquinista-dev/manifold/content';
+import { themeSiteHref } from '@maquinista-dev/manifold/themes';
+
+interface Props {
+  items: readonly NavigationItem[];
+  current: string;
+  base?: string;
+  origin?: string;
+}
+const { items, current, base, origin } = Astro.props;
+---
+
+<ul>
+  {items.map((item) =>
+    item.kind === 'group' ? (
+      <li>
+        <span class="lg-index-group">{item.label}</span>
+        <Astro.self items={item.children} current={current} base={base} origin={origin} />
+      </li>
+    ) : (
+      <li><a href={themeSiteHref(base, item.href, origin)} aria-current={item.href === current ? 'page' : undefined}>{item.label}</a></li>
+    ),
+  )}
+</ul>

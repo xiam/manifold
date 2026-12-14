@@ -1,0 +1,9 @@
+strictPeerDependencies: true
+autoInstallPeers: false
+resolvePeersFromWorkspaceRoot: false
+engineStrict: true
+enablePrePostScripts: true
+nodeLinker: isolated
+hoist: false
+strictDepBuilds: true
+allowBuilds: {}

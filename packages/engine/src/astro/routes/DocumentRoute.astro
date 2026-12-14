@@ -1,0 +1,52 @@
+---
+import { render } from 'astro:content';
+import { publishedDocuments, type DocumentIdentity } from '@maquinista-dev/manifold/content';
+import {
+  assertCatalogRouteCollisions,
+  assertEntrySiteMatches,
+  catalogPathToRestParam,
+  createDocumentPageProps,
+} from '@maquinista-dev/manifold/astro';
+import { base, entry, routes, site, staticPageRoutes } from 'virtual:manifold/docs-context';
+import 'virtual:manifold/docs-document-styles';
+
+export const prerender = true;
+
+export async function getStaticPaths() {
+  if (!entry) throw new Error('manifoldDocs: routes.documents requires `entry`');
+  assertEntrySiteMatches(entry.site, site, base);
+  const { catalog } = await entry.loadSite();
+  assertCatalogRouteCollisions({ catalog, routes, staticPageRoutes });
+  return publishedDocuments(catalog).map((catalogEntry) => ({
+    params: { manifoldPath: catalogPathToRestParam(catalogEntry.path) },
+    props: { identity: { collection: catalogEntry.document.collection, id: catalogEntry.document.id } },
+  }));
+}
+
+if (!entry) throw new Error('manifoldDocs: routes.documents requires `entry`');
+const { identity } = Astro.props as { identity: DocumentIdentity };
+const { catalog, navigation, entries } = await entry.loadSite();
+const astroEntry = entries.get(`${identity.collection}/${identity.id}`);
+if (!astroEntry) throw new Error(`manifoldDocs: ${identity.collection}/${identity.id}: missing Astro collection entry`);
+const { Content, headings } = await render(astroEntry as Parameters<typeof render>[0]);
+const page = createDocumentPageProps({
+  catalog,
+  navigation,
+  identity,
+  headings,
+  site: entry.site,
+  organization: entry.organization,
+  collectionTitles: entry.collectionTitles,
+  schemaTypes: entry.schemaTypes,
+  defaultSchemaType: entry.defaultSchemaType,
+  toc: entry.toc,
+  relatedOf: entry.relatedOf,
+});
+const DocumentLayout = entry.layout?.DocumentLayout as any;
+if (!DocumentLayout) throw new Error('manifoldDocs: routes.documents requires `entry.layout.DocumentLayout`');
+const mdxComponents = entry.layout?.mdxComponents ?? {};
+---
+
+<DocumentLayout page={page}>
+  <Content components={mdxComponents} />
+</DocumentLayout>

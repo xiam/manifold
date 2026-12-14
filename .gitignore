@@ -1,0 +1,34 @@
+# build output — packages/engine/dist and each consumer's dist
+dist/
+.manifold-consumer-prefix-*/
+
+# generated types and content cache
+.astro/
+
+# dependencies
+node_modules/
+
+# verified CI and local test archives
+.manifold-archive/
+
+# logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# environment variables
+.env
+.env.production
+
+# editors / OS
+.DS_Store
+.idea/
+.vscode/
+
+# TLA+ model checker — fetched on demand by tools/tla/install.sh, verified by checksum
+tools/tla/tla2tools.jar
+
+# TLC working output
+specs/states/
